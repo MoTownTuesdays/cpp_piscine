@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/22 17:18:37 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/28 14:06:51 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/29 15:48:56 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,12 +18,8 @@ int	main(int argc, char* argv[])
 	if (argc > 1)
 	{
 		for (int i = 1; argv[i]; i++)
-		{
 			for (int j = 0; argv[i][j]; j++)
-			{
 				std::cout << (char)toupper(argv[i][j]);
-			}
-		}
 		std::cout << std::endl;
 	}
 	else
