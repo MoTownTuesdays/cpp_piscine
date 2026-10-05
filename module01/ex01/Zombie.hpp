@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/29 20:59:49 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/29 21:09:16 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/10/02 18:00:47 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ class Zombie
 
 	public:
 		void	announce(void);
-		Zombie(const std::string &inputname);
+		void	setName(const std::string &inputname);
 		~Zombie();
 };
 
