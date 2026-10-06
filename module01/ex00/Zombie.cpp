@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/29 17:12:02 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/29 20:13:26 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/10/04 14:51:49 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ void	Zombie::announce()
 	std::cout << name << ": BraiiiiiiinnnzzzZ..." << std::endl;
 }
 
-Zombie::Zombie(const std::string &inputname)
+void Zombie::setName(const std::string &inputname)
 {
 	name = inputname;
 }
