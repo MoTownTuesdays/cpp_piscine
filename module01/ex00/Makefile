@@ -6,11 +6,10 @@ CXX_FLAGS = -Wall -Wextra -Werror -std=c++98
 RM = rm -f
 RM_DIR = rm -rf
 
-SRC_DIR = .
 OBJ_DIR = obj
 
-SRC = $(wildcard $(SRC_DIR)/*.cpp)
-OBJ = $(SRC:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
+SRC = main.cpp newZombie.cpp randomChump.cpp Zombie.cpp
+OBJ = $(SRC:%.cpp=$(OBJ_DIR)/%.o)
 
 all: $(NAME)
 

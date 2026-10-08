@@ -6,24 +6,22 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/05 17:44:27 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/10/05 19:05:54 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/10/06 15:32:24 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef HUMANA_CPP
-# define HUMANA_CPP
+#pragma once HUMANA_CPP
 
 # include "Weapon.hpp"
 
 class HumanA
 {
 	private:
-		std::string	name;
-		Weapon		&weapon;
+		std::string	_name;
+		Weapon&		_weapon;
 	public:
-		HumanA(std::string name, Weapon &weapon);
+		HumanA(std::string name, Weapon& w);
+		~HumanA();
 		void	attack();
 		
 };
-
-#endif
