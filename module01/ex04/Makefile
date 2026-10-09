@@ -1,7 +1,7 @@
-Name = sed_for_winners
+NAME = sed_for_winners
 
 CXX = c++
-CXX_FLAGS = -Wall -Werror -Wextra --std=c++98
+CXX_FLAGS = -Wall -Werror -Wextra --std=c++98 -g -fno-limit-debug-info
 
 SRC = main.cpp
 
@@ -22,6 +22,7 @@ clean:
 
 fclean: clean
 	$(RM) $(NAME)
+	find . -type f -name "*.replace" -delete
 
 re: fclean all
 

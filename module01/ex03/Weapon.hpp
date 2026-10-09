@@ -6,13 +6,13 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/05 17:44:28 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/10/06 16:28:13 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/10/09 13:42:34 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#pragma once WEAPON_HPP
+#pragma once
 
-# include <iostream> 
+# include <iostream>
 
 class Weapon
 {
@@ -20,8 +20,8 @@ class Weapon
 		std::string	type;
 	public:
 		Weapon(std::string weapon_name);
-		const std::string& getType() const;
-		void	setType(std::string str);		
+		const std::string &getType() const;
+		void	setType(std::string str);
 };
 
 //std::ostream &operator<<(std::ostream &stream, const Weapon &w){
