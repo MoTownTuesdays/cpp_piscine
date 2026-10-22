@@ -6,13 +6,13 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/09 16:46:31 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/10/13 14:27:21 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/10/15 15:06:46 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #pragma once
 
-# include <iostream>
+#include <iostream>
 
 class	Harl
 {
@@ -21,9 +21,10 @@ class	Harl
 		void	info(void);
 		void	warning(void);
 		void	error(void);
-
+	
 	public:
+		//idk if we need a constructor and destructor
 		void	complain(std::string level);
-};
 
+};
 

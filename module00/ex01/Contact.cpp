@@ -6,42 +6,27 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/13 17:15:42 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/10/13 17:30:25 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/10/22 02:06:29 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Contact.hpp"
 
-void	Contact::fill_fields(std::string first, std::string last,
-					std::string nick, std::string phone, std::string secret)
+void	Contact::fil_fields(string (&_inputs)[5], int _index)
 {
-	this->first_name = first;
-	this->last_name = last;
-	this->nick_name = nick;
-	this->phone_number = phone;
-	this->darkest_secret = secret;
-	this->is_filled = true;
+	this->_fields[firstName] = _inputs[0];
+	this->_fields[lastName] = _inputs[1];
+	this->_fields[nickName] = _inputs[2];
+	this->_fields[phoneNumber] = _inputs[3];
+	this->_fields[darkestSecret] = _inputs[4];
+	this->_idx = _index;
 }
 
-Contact::Contact() : is_filled(false)
+const void	Contact::display_all() const
 {
-}
-
-Contact::~Contact()
-{
-}
-
-std::string	Contact::get_firstName()
-{
-	return this->first_name;
-}
-
-std::string	Contact::get_lastName()
-{
-	return this->last_name;
-}
-
-std::string	Contact::get_nickName()
-{
-	return this->nick_name;
+	for(int i = 0; i < 8; i++)
+	{
+		
+	}
+	// this is where i need to use std::right and std::setw and potentially std::substr.
 }
