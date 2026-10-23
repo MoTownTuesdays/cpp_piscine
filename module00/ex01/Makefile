@@ -3,22 +3,25 @@ NAME = phoneBook
 CPP = c++
 CPP_FLAGS = -Wall -Wextra -Werror -std=c++98
 
-RM = rm -f
+RM = rm -rf
 
-SRC = main.cpp
+OBJ_DIR = obj
 
-OBJ = $(SRC:.cpp=.o)
+SRC = Contact.cpp phoneBook.cpp main.cpp
+
+OBJ = $(SRC:%.cpp=$(OBJ_DIR)/%.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJ)
 	$(CPP) $(CPP_FLAGS) $(OBJ) -o $(NAME)
 
-%.o: %.cpp
+$(OBJ_DIR)/%.o: %.cpp
+	@mkdir -p $(dir $@)
 	$(CPP) $(CPP_FLAGS) -c $< -o $@
 
 clean:
-	$(RM) $(OBJ)
+	$(RM) $(OBJ_DIR)
 
 fclean: clean
 	$(RM) $(NAME)
