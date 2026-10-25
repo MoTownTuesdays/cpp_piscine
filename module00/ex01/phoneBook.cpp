@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/13 16:28:19 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/10/23 19:20:49 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/10/25 14:37:08 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ void	phoneBook::search(string &input_buffer) const
 	bool	valid = false;
 
 	do{
-		cout << SEGMENT << "Please Enter Contact Index: " << endl;
+		cout << SEGMENT << "Please Enter Contact Index:" << std::flush;
 		get_input(input_buffer);
 		if (!input_buffer.compare("EXIT"))
 			std::exit(EXIT_SUCCESS);
@@ -85,7 +85,7 @@ void	phoneBook::search(string &input_buffer) const
 			cout << "Index is bigger than the last contact's index. Search ends now" << endl;
 		else
 			this->_contacts[index].view_contact();
-		cout << "Search ended. now you can add contacts, search for one or exit.\n" << SEGMENT;
+		cout << "Search ended. now you can ADD, SEARCH or EXIT.\n" << SEGMENT;
 	}
 }
 
@@ -97,11 +97,11 @@ void phoneBook::add(string &input_buffer)
 	int i;
 	for(i = 0; i < 5; i++)
 	{
-		start: cout << "Enter " << field_names[i] << ": " << endl;
+		start: cout << "Enter " << field_names[i] << ":" << std::flush;
 		get_input(input_array[i]);
 		if (input_array[i].empty())
 		{
-			cout << "Input cannot be empty. To retry, enter anything. to exit enter 'EXIT'" << endl;
+			cout << "Input cannot be empty. To retry, press anything. to exit enter 'EXIT':" << std::flush;
 			get_input(input_buffer);
 			if (input_buffer.compare("EXIT") == 0)
 				std::exit(EXIT_SUCCESS);// if leaks or reachable memory, use destrcutors and make an exit func
