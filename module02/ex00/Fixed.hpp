@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 15:02:02 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/10/25 17:22:06 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/10/26 14:14:45 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ class	Fixed
 {
 	private:
 		int					_numVal;
-		static const int	_fracVal;
+		static const int	_fracVal = 8;
 		
 	public:
 		Fixed();// deafult constructor
