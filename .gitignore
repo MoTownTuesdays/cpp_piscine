@@ -70,3 +70,5 @@ Testing/
 #vs_code files
 .vscode/
 
+#.DS file
+.DS*
