@@ -18,6 +18,7 @@
 
 int main()
 {
+	{
 	const Animal *j = new Dog();
 	const Animal *i = new Cat();
 	std::cout << j->getType() << " " << std::endl;
@@ -40,9 +41,25 @@ int main()
 	std::cout << testA->getType() << " " << std::endl;
 	delete testA; // should not create a leak
 	delete testB;
+	}
 
 	// const Animal *testAnimal = new Animal();
 	// Animal class is now abstract and cannot be instaciated
+
+	{
+		string names[10] = {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9"};
+		int	arrSize = 10;
+		Animal	*array[arrSize];
+		for(int i = 0; i < arrSize; i++)
+		{
+			if (i % 2 == 0)
+				array[i] = new Dog(names[i].insert(0, "Dog_"));
+			else
+				array[i] = new Cat(names[i].insert(0, "Cat_"));
+		}
+		for (int i = 0; i < arrSize; i++)
+			delete array[i];
+	}
 
 	return 0;
 }
