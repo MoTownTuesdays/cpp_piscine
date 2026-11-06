@@ -9,7 +9,14 @@ OBJ_DIR = obj
 
 INCLUDE = include
 
-SRC= $(wildcard ./src/*.cpp)
+SRC = \
+	src/Animal.cpp \
+	src/Cat.cpp \
+	src/Dog.cpp \
+	src/main.cpp \
+	src/Brain.cpp \
+	src/WrongAnimal.cpp \
+	src/WrongCat.cpp
 
 OBJ = $(SRC:%.cpp=$(OBJ_DIR)/%.o)
 DEP = $(OBJ:.o=.d)

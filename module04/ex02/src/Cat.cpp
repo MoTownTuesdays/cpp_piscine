@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:32:41 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/11/03 18:26:09 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/11/06 14:06:10 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,21 +32,20 @@ Cat::~Cat()
 
 Cat &Cat::operator=(const Cat& rhs)
 {
-	if (this == &rhs)
-		return (*this);
-	_name = rhs._name;
-	delete _catBrain;
-	_catBrain = new Brain(*rhs._catBrain);
 	cout << "copy assginment operator for Cat Class has been called" << endl;
+	if (this != &rhs)
+	{
+		Animal::operator=(rhs);
+		Brain*	newBrain = new Brain(*rhs._catBrain);
+		delete _catBrain;
+		_catBrain = newBrain;
+	}
 	return (*this);
 }
 
-Cat::Cat(const Cat& src): Animal("Cat")
+Cat::Cat(const Cat& src): Animal(src), _catBrain(new Brain(*src._catBrain))
 {
-	this->_name = src.getName();
 	cout << "copy constructor for Cat Class has been called" << endl;
-	delete _catBrain;
-	_catBrain = new Brain(*src._catBrain);
 }
 
 const string&	Cat::getName() const

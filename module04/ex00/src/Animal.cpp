@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:45:32 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/11/03 18:23:53 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/11/06 14:01:18 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,9 +35,8 @@ Animal &Animal::operator=(const Animal& rhs)
 	return (*this);
 }
 
-Animal::Animal(const Animal& src)
+Animal::Animal(const Animal& src): _type(src.getType())
 {
-	this->_type = src.getType();
 	cout << "copy constructor for Animal Class has been called" << endl;
 }
 

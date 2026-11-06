@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:45:32 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/11/04 12:53:31 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/11/06 14:01:50 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,11 +35,14 @@ Animal &Animal::operator=(const Animal& rhs)
 	return (*this);
 }
 
-Animal::Animal(const Animal& src)
+Animal::Animal(const Animal& src): _type(src.getType())
 {
-	if (this->_type != src.getType())
-		this->_type = src.getType();
 	cout << "copy constructor for Animal Class has been called" << endl;
+}
+
+void	Animal::makeSound() const
+{
+	cout << "Animals make sounds." << endl;
 }
 
 const string&	Animal::getType() const

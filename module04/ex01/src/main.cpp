@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:31:23 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/11/03 17:12:55 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/11/06 16:06:17 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,27 +18,29 @@
 
 int main()
 {
-	{
-		const Animal*	j = new Dog();
-		const Animal*	i = new Cat();
-		delete j;//should not create a leak
-		delete i;
-	}
-	{
-	const Animal	*Animal1 = new Animal();
-	const Animal	*Animal2 = Animal1;
-	const Animal	*Dog1 = new Dog();
-	const Animal	*i = new Cat();
-	cout << Dog1->getType() << " " << endl;
-	cout << i->getType() << " " << endl;
-	i->makeSound(); // Outputs the cat sound!
-	Dog1->makeSound();
-	Animal1->makeSound();
-	Animal2->makeSound();
+	// {
+	// 	const Animal*	j = new Dog();
+	// 	const Animal*	i = new Cat();
+	// 	const Cat		cleo;
+	// 	const Animal*	k = new Cat(cleo);
 
-	delete Animal1;
-	delete Dog1;
-	delete i;
+	// 	delete k;
+	// 	delete j;//should not create a leak
+	// 	delete i;
+	// }
+	{
+		string names[10] = {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9"};
+		int	arrSize = 10;
+		Animal	*array[arrSize];
+		for(int i = 0; i < arrSize; i++)
+		{
+			if (i % 2 == 0)
+				array[i] = new Dog(names[i].insert(0, "Dog_"));
+			else
+				array[i] = new Cat(names[i].insert(0, "Cat_"));
+		}
+		for (int i = 0; i < arrSize; i++)
+			delete array[i];
 	}
 	return 0;
 }

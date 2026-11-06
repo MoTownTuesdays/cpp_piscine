@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 14:03:26 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/11/03 18:26:23 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/11/06 14:08:14 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,9 +35,8 @@ WrongAnimal &WrongAnimal::operator=(const WrongAnimal& rhs)
 	return (*this);
 }
 
-WrongAnimal::WrongAnimal(const WrongAnimal& src)
+WrongAnimal::WrongAnimal(const WrongAnimal& src): _type(src.getType())
 {
-	this->_type = src._type;
 	cout << "copy constructor for WrongAnimal Class has been called" << endl;
 }
 
