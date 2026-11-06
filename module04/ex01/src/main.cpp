@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:31:23 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/11/06 16:06:17 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/11/06 16:47:30 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,8 @@ int main()
 			else
 				array[i] = new Cat(names[i].insert(0, "Cat_"));
 		}
+		array[5]->makeSound();
+		array[6]->makeSound();
 		for (int i = 0; i < arrSize; i++)
 			delete array[i];
 	}

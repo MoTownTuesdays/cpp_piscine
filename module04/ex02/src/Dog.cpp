@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:32:25 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/11/06 14:07:40 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/11/06 16:47:01 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,16 +34,17 @@ Dog &Dog::operator=(const Dog& rhs)
 {
 	if (this != &rhs)
 	{
+		this->_name = rhs.getName();
 		Animal::operator=(rhs);
 		Brain*	newBrain = new Brain(*rhs._dogBrain);
 		delete _dogBrain;
 		_dogBrain = newBrain;
 	}
-	cout << "copy assginment operator for Dog Class has been called" << endl;
+	cout << "name is: " << _name <<" .copy assginment operator for Dog Class has been called" << endl;
 	return (*this);
 }
 
-Dog::Dog(const Dog& src): Animal(src), _dogBrain(new Brain(*src._dogBrain))
+Dog::Dog(const Dog& src): Animal(src),_name(src.getName()), _dogBrain(new Brain(*src._dogBrain))
 {
 	cout << "copy constructor for Dog Class has been called" << endl;
 }
