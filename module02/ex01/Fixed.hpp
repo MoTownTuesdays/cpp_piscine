@@ -27,17 +27,9 @@ class	Fixed
 	private:
 		int					_numVal;
 		static const int	_fracVal = 8;
-		
+
 	public:
 		Fixed();// deafult constructor
-<<<<<<< Updated upstream
-		~Fixed(); // destructor
-		Fixed(const Fixed& src); // copy constructor
-		Fixed& operator=(const Fixed& src); // copy assignment operator overload
-		int		getRawBits(void) const;
-		void	setRawBits(int const raw);
-};
-=======
 		Fixed(const int given); //int constructor
 		Fixed(const float given); // float constructor
 		Fixed(const Fixed &src); // copy constructor
@@ -52,4 +44,3 @@ class	Fixed
 };
 
 std::ostream &operator<<(std::ostream &out_stream ,const Fixed &src); // "<<" operator overlaod
->>>>>>> Stashed changes

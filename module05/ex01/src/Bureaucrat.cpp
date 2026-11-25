@@ -6,14 +6,14 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 18:14:22 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/11/23 17:44:21 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/11/25 14:51:29 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Bureaucrat.hpp"
 
 Bureaucrat::Bureaucrat(string name, int grade)
-try: _name(name), _grade(grade) 
+try: _name(name), _grade(grade)
 {
 	cout << "Default Constructor for class Bureaucrat " << _name << " called" << endl;
 	if (grade < 1)
@@ -32,7 +32,7 @@ Bureaucrat::~Bureaucrat()
 }
 
 Bureaucrat::Bureaucrat(const Bureaucrat& copy):
-	_name(copy.getName() + " (copy)"), _grade(copy.getGrade())
+	_name(copy.getName() + " (copy)"), _grade(copy._grade)
 {
 	cout << "Copy Constructor for class Bureaucrat " <<_name << " called" << endl;
 }
@@ -74,7 +74,7 @@ void	Bureaucrat::decrementGrade()
 
 void	Bureaucrat::signForm(Form& form)
 {
-	try  
+	try
 	{
 		form.beSigned(*this);
 		cout << _name << " signed " << form.getName() << endl;
@@ -83,7 +83,7 @@ void	Bureaucrat::signForm(Form& form)
 	{
 		cout << _name << " couldn't sign " << form.getName() << " because " << e.what() << endl;
 	}
-	
+
 }
 
 std::ostream&	operator<<(std::ostream& out, const Bureaucrat& rhs)

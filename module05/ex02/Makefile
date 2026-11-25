@@ -9,7 +9,8 @@ OBJ_DIR = obj
 
 INCLUDE = include
 
-SRC = src/Bureaucrat.cpp src/main.cpp src/Form.cpp
+SRC = src/Bureaucrat.cpp src/AForm.cpp src/RobotomyRequestForm.cpp src/ShrubberyCreationForm.cpp \
+		src/PresidentialPardonForm.cpp src/main.cpp
 
 OBJ = $(SRC:%.cpp=$(OBJ_DIR)/%.o)
 DEP = $(OBJ:.o=.d)
@@ -30,6 +31,7 @@ clean:
 
 fclean: clean
 	$(RM) $(NAME)
+	$(RM) *_shrubbery
 
 re: fclean all
 

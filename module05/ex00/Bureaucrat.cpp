@@ -6,14 +6,14 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 18:14:22 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/11/23 17:26:38 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/11/25 14:49:27 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Bureaucrat.hpp"
 
 Bureaucrat::Bureaucrat(string name, int grade)
-try: _name(name), _grade(grade) 
+try: _name(name), _grade(grade)
 {
 	cout << "Default Constructor for class Bureaucrat " << _name << " called" << endl;
 	if (grade < 1)
@@ -46,14 +46,10 @@ Bureaucrat& Bureaucrat::operator=(const Bureaucrat& rhs)
 }
 
 string	Bureaucrat::getName() const
-{
-	return (_name);
-}
+{	return (_name);	}
 
 int		Bureaucrat::getGrade() const
-{
-	return (_grade);
-}
+{	return (_grade);	}
 
 void	Bureaucrat::incrementGrade()
 {
@@ -78,11 +74,7 @@ std::ostream&	operator<<(std::ostream& out, const Bureaucrat& rhs)
 }
 
 const char *Bureaucrat::GradeTooHighException::what() const throw()
-{
-	return ("Grade too high, highest possible is 1.");
-}
+{	return ("Grade too high, highest possible is 1.");	}
 
 const char *Bureaucrat::GradeTooLowException::what() const throw()
-{
-	return ("Grade too low, lowest possible is 150.");
-}
+{	return ("Grade too low, lowest possible is 150.");	}

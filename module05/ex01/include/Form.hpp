@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 18:47:58 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/11/23 18:53:49 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/11/25 14:53:34 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ class	Form
 		bool		_is_signed;
 		const int	_signGrade;
 		const int	_execGrade;
-		 
+
 	public:
 		Form(const string name, const int grade_toSign);
 		Form(const string name, const int grade_toSign, const int grade_toExecute);
@@ -36,16 +36,13 @@ class	Form
 		Form& operator=(const Form& other);
 		~Form();
 
-		class	GradeTooHighException:	public	exception
-		{
+		class	GradeTooHighException: public exception {
 			public:
-				virtual const char* what() const throw() 
-				{	return "the Grade is too High";	}
+				virtual const char* what() const throw();
 		};
-		class GradeTooLowException: public exception{
+		class GradeTooLowException: public exception {
 			public:
-				virtual const char* what() const throw()
-				{	return "the Grade is too Low";	}
+				virtual const char* what() const throw();
 		};
 
 		string	getName()	const;
