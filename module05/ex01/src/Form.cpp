@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 18:47:54 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/11/25 14:54:07 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/11/26 15:54:55 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,5 +92,5 @@ int	Form::getSignedGrade()	const
 const char	*Form::GradeTooLowException::what() const throw()
 {	return "the Grade is too Low";	}
 
-const char	*From::GradeTooHighException::what() const throw()
+const char	*Form::GradeTooHighException::what() const throw()
 {	return "the Grade is too High";	}

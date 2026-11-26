@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 18:14:22 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/11/25 14:51:29 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/11/26 15:56:57 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,11 @@ void	Bureaucrat::signForm(Form& form)
 	}
 	catch (Form::GradeTooLowException& e)
 	{
-		cout << _name << " couldn't sign " << form.getName() << " because " << e.what() << endl;
+		cout
+			<< _name << " couldn't execute " << form.getName()
+			<< " because " << e.what()
+			<< "(grade " << _grade << ", needs " << form.getSignedGrade() << ")"
+			<< endl;
 	}
 
 }

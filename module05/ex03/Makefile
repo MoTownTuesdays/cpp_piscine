@@ -10,7 +10,7 @@ OBJ_DIR = obj
 INCLUDE = include
 
 SRC = src/Bureaucrat.cpp src/AForm.cpp src/RobotomyRequestForm.cpp src/ShrubberyCreationForm.cpp \
-		src/PresidentialPardonForm.cpp src/intern.cpp src/main.cpp
+		src/PresidentialPardonForm.cpp src/Intern.cpp src/main.cpp
 
 OBJ = $(SRC:%.cpp=$(OBJ_DIR)/%.o)
 DEP = $(OBJ:.o=.d)

@@ -6,13 +6,12 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 11:47:57 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/11/25 14:13:39 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/11/26 15:23:20 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #pragma once
 
-# include <iostream>
 # include "Bureaucrat.hpp"
 
 using std::cout;
