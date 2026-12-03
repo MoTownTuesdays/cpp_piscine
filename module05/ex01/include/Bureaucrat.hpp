@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 17:50:01 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/11/23 17:09:16 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/11/25 12:49:14 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ class	Bureaucrat
 	private:
 		const string	_name;
 		int				_grade;
-		
+
 	public:
 		Bureaucrat(string name, int grade);
 		Bureaucrat(const Bureaucrat& copy);

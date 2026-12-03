@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 13:07:06 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/11/23 17:22:11 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/11/25 12:49:41 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ using	std::cerr;
 int main( void )
 {
 	cout << "=== Valid Construction ===\n" << endl;
-	try 
+	try
 	{
 		Form f1("Tax Return", 50, 25);
 		std::cout << f1 << endl;
@@ -65,7 +65,7 @@ int main( void )
 	}
 
 	cout << "\n=== Bureaucrat Grade Too Low to Sign ===" << endl;
-	try 
+	try
 	{
 		Bureaucrat bob("Bob", 100);
 		Form f("Top Secret", 50, 25);
@@ -74,13 +74,13 @@ int main( void )
 		bob.signForm(f);
 		cout << f << endl;
 	}
-	catch (exception &e) 
+	catch (exception &e)
 	{
 		cerr << "Unexpected exception: " << e.what() << endl;
 	}
 
 	cout << "\n=== Form Copy Constructor ===" << endl;
-	try 
+	try
 	{
 		Form original("Original Form", 42, 100);
 		Form copy(original);
@@ -92,5 +92,5 @@ int main( void )
 		cerr << "Unexpected exception: " << e.what() << endl;
 	}
 
-	return EXIT_SUCCESS;
+	return 0;
 }
