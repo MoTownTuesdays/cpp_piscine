@@ -13,7 +13,7 @@ HPP_FILE="$CLASS.hpp"
 CPP_FILE="$CLASS.cpp"
 
 # Create header file
-cat > $HPP_FILE << EOF
+cat > include/$HPP_FILE << EOF
 #pragma once
 
 # include <iostream>
@@ -36,7 +36,7 @@ class $CLASS
 EOF
 
 # Create source file
-cat > $CPP_FILE << EOF
+cat > src/$CPP_FILE << EOF
 
 #include "$CLASS.hpp"
 
