@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:01:00 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/12/03 20:01:01 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/12/04 14:51:46 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,15 +25,13 @@ ScalarConverter::~ScalarConverter()
 ScalarConverter::ScalarConverter(const ScalarConverter& copy)
 {
 	cout << "Copy Constructor for class ScalarConverter called" << endl;
+	(void)copy;
 }
 
 ScalarConverter& ScalarConverter::operator=(const ScalarConverter& rhs)
 {
 	cout << "Copy assignment operator for class ScalarConverter called" << endl;
-	if(this != &rhs)
-	{
-		
-	}
+	(void)rhs;
 	return (*this);
 }
 
