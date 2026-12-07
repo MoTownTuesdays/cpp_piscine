@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:01:04 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/12/04 18:26:10 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/12/07 17:41:12 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 # include <cstdlib>
 # include <iostream>
 # include <cctype>
+
 
 using std::cout;
 using std::endl;
@@ -27,16 +28,25 @@ class ScalarConverter
 		ScalarConverter& operator=(const ScalarConverter& other);
 		ScalarConverter(const ScalarConverter& copy);
 		~ScalarConverter();
-	
+
 	public:
-		static bool	convert(const string& input);
-		static bool catchFloat(const float f);
-		static bool catchInt(const int i);
-		static bool	catchDouble(const double d);
-		static bool	catchChar(const char c);
+		static void	convert(const string& input);
+		static void catchFloat(float& f, const string& str);
+		static void catchInt(int& i, const string& str);
+		static void	catchDouble(double& d, const string& str);
+		static void	catchChar(char& c, const string& str);
+		static void	catchPseudo(const string& pseudo);
 };
 
-enum	e_convertType
+struct	s_output
+{
+	double		d;
+	float		f;
+	int			i;
+	char		c;
+};
+
+enum	e_type
 {
 	NONE,
 	PSEUDO_LITERAL,
@@ -45,4 +55,3 @@ enum	e_convertType
 	INT,
 	CHAR
 };
-
