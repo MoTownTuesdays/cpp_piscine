@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:01:04 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/12/07 17:41:12 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/12/09 15:22:28 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,21 +21,14 @@ using std::cout;
 using std::endl;
 using std::string;
 
-class ScalarConverter
+enum	e_type
 {
-	private:
-		ScalarConverter();
-		ScalarConverter& operator=(const ScalarConverter& other);
-		ScalarConverter(const ScalarConverter& copy);
-		~ScalarConverter();
-
-	public:
-		static void	convert(const string& input);
-		static void catchFloat(float& f, const string& str);
-		static void catchInt(int& i, const string& str);
-		static void	catchDouble(double& d, const string& str);
-		static void	catchChar(char& c, const string& str);
-		static void	catchPseudo(const string& pseudo);
+	NONE,
+	PSEUDO_LITERAL,
+	DOUBLE,
+	FLOAT,
+	INT,
+	CHAR
 };
 
 struct	s_output
@@ -46,12 +39,22 @@ struct	s_output
 	char		c;
 };
 
-enum	e_type
+class ScalarConverter
 {
-	NONE,
-	PSEUDO_LITERAL,
-	DOUBLE,
-	FLOAT,
-	INT,
-	CHAR
+	private:
+		ScalarConverter();
+		ScalarConverter& operator=(const ScalarConverter& other);
+		ScalarConverter(const ScalarConverter& copy);
+		~ScalarConverter();
+
+	public:
+		static void	convert(const string& input);
+		static bool catchFloat(s_output& data, const string& str);
+		static bool catchInt(s_output& data, const string& str);
+		static bool	catchDouble(s_output& data, const string& str);
+		static void	catchChar(char& ch);
+		static void	catchPseudo(const string& pseudo);
 };
+
+void print_output(s_output& data);
+e_type	parseStr(const string& str);

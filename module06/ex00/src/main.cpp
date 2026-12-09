@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 19:47:55 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/12/07 12:45:21 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/12/09 14:30:45 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,4 +26,5 @@ int	main(int ac, char* av[])
 		return EXIT_FAILURE;
 	}
 	ScalarConverter::convert(data);
+	return EXIT_SUCCESS;
 }

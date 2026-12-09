@@ -5,74 +5,65 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/07 13:46:39 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/12/07 17:43:11 by mhamedin         ###   ########.fr       */
+/*   Created: 2026/12/09 14:13:53 by mhamedin          #+#    #+#             */
+/*   Updated: 2026/12/09 17:24:23 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ScalarConverter.hpp"
-#include <cerrno>
-#include <climits>
-#include <cfloat>
+#include <iomanip>
 
-void	ScalarConverter::catchPseudo(const string& psuedo)
+static bool	isPseudo(const string& str)
 {
-	size_t strLen = psuedo.size();
+	static const string	names[8] = {"nan", "nanf", "inf", "inff", "+inf", "-inf", "+inff", "-inff"};
 
-	if (psuedo[strLen] == 'f')
+	for (int i = 0; i < 8; i++)
+		if (str == names[i])
+			return (true);
+	return (false);
+}
+
+e_type	parseStr(const string& str)
+{
+	if (isPseudo(str))
+		return PSEUDO_LITERAL;
+	if (str.size() == 1 && !std::isdigit(static_cast<unsigned char>(str[0])))
+		return CHAR;
+
+	string	body = str;
+
+	if (body[0] == '-' || body[0] == '+')
+		body.erase(0,1);
+
+	bool	hasF = (!body.empty() && body[body.size() - 1] == 'f');
+	if (hasF)
+		body.erase(body.size() - 1);
+	if (body.find_first_not_of("0123456789.") != string::npos
+		&& body.find_first_of("0123456789") == string::npos)
+		return NONE;
+
+	size_t	dotPos = body.find('.');
+	if (dotPos == 0)
+		return NONE;
+	if (dotPos == string::npos)
+		return (hasF ? NONE : INT);
+	if (body.find('.', dotPos + 1) != string::npos)
+		return NONE;
+	return (hasF ? FLOAT : DOUBLE);
+}
+
+void print_output(s_output& data)
+{
+	if (std::isprint(static_cast<int>(data.c)))
 		cout
-			<< "char: impossible" << endl
-			<< "int: impossible" << endl
-			<< "float: " << psuedo << endl
-			<< "double: " << psuedo.substr(0, strLen - 1) << endl;
+			<< "char: "<< data.c << endl;
 	else
 		cout
-			<< "char: impossible" << endl
-			<< "int: impossible" << endl
-			<< "float: " << psuedo + 'f' << endl
-			<< "double: " << psuedo << endl;
+			<< "char: Non displayable" << endl;
+
+	cout
+		<< "int: " << data.i << endl
+		<< "float: " << std::fixed << std::setprecision(2) << data.f << "f" << endl
+		<< "double: " << std::fixed << std::setprecision(2) << data.d << endl;
+		// std::fixed tells setprecision we want n decimals to be shown
 }
-
-void	ScalarConverter::catchFloat(float& f, const string& str)
-{
-
-}
-
-void	ScalarConverter::catchInt(int& i, const string& str)
-{
-	const char* body = str.c_str();
-	char* end = 0;
-	errno = 0;                             // must reset before the call
-	long value = std::strtol(body, &end, 10);
-
-	if (end == body)
-		return ; // no digits at all ("" / "abc")
-	if (end != body + str.size())
-		return ; // trailing garbage (also catches embedded NUL)
-	if (errno == ERANGE)
-		return ; // overflow or underflow
-	if (value > INT_MAX || value < INT_MIN)
-		return ;
-	i = value;
-}
-
-void	ScalarConverter::catchDouble(double& d, const string& str)
-{
-	const char* body = str.c_str();
-	char* end = 0;
-	errno = 0;                             // must reset before the call
-	double value = std::strtod(body, &end);
-
-	if (end == body)
-		return ; // no digits at all ("" / "abc")
-	if (end != body + str.size())
-		return ; // trailing garbage (also catches embedded NUL)
-	if (errno == ERANGE)
-		return ; // overflow or underflow
-	d = value;
-}
-
-void	ScalarConverter::catchChar(char& ch, const string& str)
-{
-}
-

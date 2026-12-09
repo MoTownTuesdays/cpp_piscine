@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 11:48:15 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/11/25 15:57:50 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/11/26 18:25:33 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,6 @@ void	RobotomyRequestForm::action() const
 	cout << "Started making drilling noise" << endl;
 
 	int ran_num = rand() % 2;
-	cout << ran_num << endl;
 	if (ran_num)
 		cout << _target << " has been robotomized successfully" << endl;
 	else
