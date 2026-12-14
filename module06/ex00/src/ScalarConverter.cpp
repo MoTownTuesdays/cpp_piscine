@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:01:00 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/12/09 17:27:18 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/12/14 17:28:38 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,6 @@ ScalarConverter& ScalarConverter::operator=(const ScalarConverter& rhs)
 	(void)rhs;
 	return (*this);
 }
-
-// ==============================================================================
 
 void	ScalarConverter::convert(const string& str)
 {
