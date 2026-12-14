@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 19:11:32 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/12/09 19:12:52 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/12/14 15:10:20 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,5 +17,12 @@
 
 int	main(void)
 {
-	
+	std::srand(time(NULL));
+	Base*	p = generate();
+
+	identify(p);
+	identify(*p);
+
+	delete p;
+	return 0;
 }
