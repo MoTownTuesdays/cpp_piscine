@@ -1,39 +1,37 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   swap.cpp                                           :+:      :+:    :+:   */
+/*   whatever.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/20 16:59:32 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/12/20 16:59:35 by mhamedin         ###   ########.fr       */
+/*   Created: 2026/12/20 16:59:40 by mhamedin          #+#    #+#             */
+/*   Updated: 2026/12/23 15:29:43 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "swap.hpp"
+#pragma once
 
-swap::swap()
+# include <iostream>
+
+template <typename T>
+void	swap(T x, T y)
 {
-	cout << "Default Constructor for class swap called" << endl;
+	T	tmp;
+
+	tmp = x;
+	x = y;
+	y = tmp;
 }
 
-swap::~swap()
+template <typename T>
+T	min(T x, T y)
 {
-	cout << "Destructor for class swap called" << endl;
+	return ((x < y) ? x : y);
 }
 
-swap::swap(const swap& copy)
+template <typename T>
+T	max(T x, T y)
 {
-	cout << "Copy Constructor for class swap called" << endl;
+	return ((x >= y) ? x : y);
 }
-
-swap& swap::operator=(const swap& rhs)
-{
-	cout << "Copy assignment operator for class swap called" << endl;
-	if(this != &rhs)
-	{
-		
-	}
-	return (*this);
-}
-

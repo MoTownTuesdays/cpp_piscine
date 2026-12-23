@@ -1,17 +1,17 @@
 NAME = convert
 
 CXX = c++
-CXXFLAGS = -Wall -Werror -Wextra -std=c++98 -g
+CXXFLAGS = -Wall -Werror -Wextra -std=c++98
 
 RM = rm -rf
 
 OBJ_DIR = obj
-
+SRC_DIR = src
 INCLUDE = include
 
-SRC = src/ScalarConverter.cpp src/main.cpp src/helpers.cpp
+SRC_FILES = ScalarConverter.cpp main.cpp helpers.cpp
 
-OBJ = $(SRC:%.cpp=$(OBJ_DIR)/%.o)
+OBJ = $(addprefix $(OBJ_DIR)/, $(SRC_FILES:.cpp=.o))
 DEP = $(OBJ:.o=.d)
 
 all: $(NAME)
@@ -19,7 +19,7 @@ all: $(NAME)
 $(NAME): $(OBJ)
 	$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)
 
-$(OBJ_DIR)/%.o: %.cpp
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
 	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -I$(INCLUDE) -MMD -MP -c $< -o $@
 

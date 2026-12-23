@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   swap.hpp                                           :+:      :+:    :+:   */
+/*   iter.hpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/20 16:59:40 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/12/20 16:59:41 by mhamedin         ###   ########.fr       */
+/*   Created: 2026/12/23 15:29:15 by mhamedin          #+#    #+#             */
+/*   Updated: 2026/12/23 17:11:24 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,18 +14,9 @@
 
 # include <iostream>
 
-using std::cout;
-using std::endl;
-
-class swap
+template <typename T, typename F_return, typename F_arg>
+void	iter(T* addr, const std::size_t length, F_return (*func)(F_arg))
 {
-	private:
-		
-	public:
-		swap();
-		swap(const swap& copy);
-		swap& operator=(const swap& other);
-		~swap();
-
-};
-
+	for (std::size_t i; i < length; i++)
+		func(addr[i]);
+}
